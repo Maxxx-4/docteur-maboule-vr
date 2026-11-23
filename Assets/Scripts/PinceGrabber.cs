@@ -3,8 +3,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 /// <summary>
 /// La pince, comme dans le vrai jeu : ses deux branches sont écartées au repos. On serre la GÂCHETTE :
-/// les branches se referment et pincent la poignée de l'objet situé entre les mâchoires (elles s'arrêtent
-/// sur la poignée). On relâche la gâchette : les mâchoires s'ouvrent et l'objet tombe.
+/// les branches se referment et pincent l'objet dont le MESH touche la pointe (pas de zone de détection, pas de
+/// poignée : l'objet reste où il a été pincé). On relâche la gâchette : les mâchoires s'ouvrent et l'objet tombe.
 /// Lâcher la pince (grip) l'ouvre aussi. À placer sur la racine de la pince (avec XRGrabInteractable).
 /// </summary>
 public class PinceGrabber : MonoBehaviour
@@ -23,16 +23,12 @@ public class PinceGrabber : MonoBehaviour
     [SerializeField] float jawLength = 0.1165f;
     [Tooltip("Demi-écart entre les branches fermées (m).")]
     [SerializeField] float jawInnerOffset = 0.0013f;
-    [Tooltip("Épaisseur de la poignée pincée (m) : les mâchoires s'arrêtent dessus.")]
+    [Tooltip("Épaisseur de l'objet pincé (m) : les mâchoires s'arrêtent dessus.")]
     [SerializeField] float handleThickness = 0.008f;
 
     [Header("Saisie")]
-    [Tooltip("Rayon de recherche autour de la pointe de la pince (m).")]
-    [SerializeField] float searchRadius = 0.07f;
-    [Tooltip("Distance max entre la pointe et la poignée de l'objet pour le pincer (m).")]
-    [SerializeField] float grabDistance = 0.035f;
-    [Tooltip("Durée (s) pendant laquelle l'objet glisse jusqu'au fond des mâchoires.")]
-    [SerializeField] float pinchBlendTime = 0.12f;
+    [Tooltip("Distance max (m) entre la pointe de la pince et le MESH de l'objet pour le pincer (quasi contact).")]
+    [SerializeField] float grabDistance = 0.012f;
 
     XRGrabInteractable grab;
     OperationTool tool;
@@ -40,9 +36,8 @@ public class PinceGrabber : MonoBehaviour
     float jawAngle;          // angle actuel de chaque branche (degrés)
     bool closed;
     BodyPart carried;
-    Vector3 startLocalPos, targetLocalPos;   // dans le repère de tipPoint
+    Vector3 carriedLocalPos;   // dans le repère de tipPoint
     Quaternion carriedLocalRot;
-    float blend;
     float pinchedAngle;
 
     void Awake()
@@ -80,13 +75,11 @@ public class PinceGrabber : MonoBehaviour
 
     void LateUpdate()
     {
-        // L'objet suit la pointe (sans devenir enfant : le bord de cavité ne doit réagir qu'à la pince)
+        // L'objet suit la pointe (sans devenir enfant : le bord de cavité ne doit réagir qu'à la pince et à l'objet tenu)
         if (carried != null && tipPoint != null)
         {
-            blend = pinchBlendTime <= 0f ? 1f : Mathf.Min(1f, blend + Time.deltaTime / pinchBlendTime);
-            Vector3 local = Vector3.Lerp(startLocalPos, targetLocalPos, blend);
             carried.transform.SetPositionAndRotation(
-                tipPoint.TransformPoint(local),
+                tipPoint.TransformPoint(carriedLocalPos),
                 tipPoint.rotation * carriedLocalRot);
         }
     }
@@ -110,31 +103,26 @@ public class PinceGrabber : MonoBehaviour
         if (carried != null || tipPoint == null) return;
 
         BodyPart best = null;
-        Transform bestHandle = null;
         float bestDist = grabDistance;
-        foreach (Collider col in Physics.OverlapSphere(tipPoint.position, searchRadius))
+        foreach (Collider col in Physics.OverlapSphere(tipPoint.position, grabDistance + 0.01f))
         {
             BodyPart part = col.GetComponentInParent<BodyPart>();
-            if (part == null || part.IsCarried) continue;
-            Transform handle = FindHandle(part.transform);
-            // on vise la poignée si elle existe, sinon le point de l'objet le plus proche
-            float d = handle != null
-                ? Vector3.Distance(handle.position, tipPoint.position)
-                : Vector3.Distance(col.ClosestPoint(tipPoint.position), tipPoint.position);
-            if (d < bestDist) { bestDist = d; best = part; bestHandle = handle; }
+            if (part == null || part.IsCarried || !col.enabled) continue;
+            // distance entre la pointe et le point le plus proche du mesh (0 si la pointe est dans l'objet)
+            Vector3 closest = col is MeshCollider mc && !mc.convex ? col.bounds.ClosestPoint(tipPoint.position)
+                                                                    : col.ClosestPoint(tipPoint.position);
+            float d = Vector3.Distance(closest, tipPoint.position);
+            if (d <= bestDist) { bestDist = d; best = part; }
         }
         if (best == null) return;
 
         carried = best;
-        carried.PickUp();
-        startLocalPos = tipPoint.InverseTransformPoint(best.transform.position);
-        // la poignée glisse jusqu'au fond des mâchoires (pointe de la pince)
-        Vector3 handleLocal = bestHandle != null ? tipPoint.InverseTransformPoint(bestHandle.position) : startLocalPos;
-        targetLocalPos = bestHandle != null ? startLocalPos - handleLocal : startLocalPos;
+        carried.PickUp(tool);
+        // l'objet reste exactement là où il a été pincé
+        carriedLocalPos = tipPoint.InverseTransformPoint(best.transform.position);
         carriedLocalRot = Quaternion.Inverse(tipPoint.rotation) * best.transform.rotation;
-        blend = 0f;
 
-        // angle où les mâchoires touchent la poignée
+        // angle où les mâchoires touchent l'objet
         float half = Mathf.Max(0f, handleThickness * 0.5f - jawInnerOffset);
         pinchedAngle = Mathf.Asin(Mathf.Clamp01(half / jawLength)) * Mathf.Rad2Deg;
 
@@ -146,12 +134,5 @@ public class PinceGrabber : MonoBehaviour
         if (carried == null) return;
         carried.Release();
         carried = null;
-    }
-
-    static Transform FindHandle(Transform root)
-    {
-        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
-            if (t.name.StartsWith("Handle_")) return t;
-        return null;
     }
 }

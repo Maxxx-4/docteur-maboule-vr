@@ -330,8 +330,7 @@ MonoBehaviour:
   branchRight: {fileID: 5698685727304853560}
   closeAngle: 3
   closeSpeed: 12
-  searchRadius: 0.06
-  grabDistance: 0.03
+  grabDistance: 0.012
 --- !u!1 &2391345339248564678
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Bord métallique d'une cavité. Si la pince le touche : lumière rouge + buzzer (AlertFeedback), vibration, erreur.
-/// Le Collider doit avoir "Is Trigger" coché.
+/// Bord métallique d'une cavité. Si la pince OU la pièce qu'elle tient le touche : lumière rouge + buzzer
+/// (AlertFeedback), vibration, erreur. Le Collider doit avoir "Is Trigger" coché.
 /// </summary>
 [RequireComponent(typeof(Collider))]
 public class CavityEdge : MonoBehaviour
@@ -23,13 +23,19 @@ public class CavityEdge : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        var tool = other.GetComponentInParent<OperationTool>();
-        if (tool == null) return;
+        OperationTool tool = other.GetComponentInParent<OperationTool>();
+        if (tool == null)
+        {
+            // pas la pince : est-ce la pièce qu'elle tient ? (une pièce posée ou qui tombe ne compte pas)
+            BodyPart part = other.GetComponentInParent<BodyPart>();
+            if (part == null || !part.IsCarried) return;
+            tool = part.Carrier;
+        }
         if (Time.time - lastHitTime < cooldownSeconds) return;
         lastHitTime = Time.time;
 
         if (buzzer != null) buzzer.Play();
-        tool.Vibrate();
+        if (tool != null) tool.Vibrate();
         if (AlertFeedback.Instance != null) AlertFeedback.Instance.Trigger();   // lumière rouge + buzzer
         if (noseRenderer != null)
         {
