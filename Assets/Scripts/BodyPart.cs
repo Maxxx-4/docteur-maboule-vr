@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -16,6 +17,12 @@ public class BodyPart : MonoBehaviour
     bool extracted;
     Rigidbody rb;
 
+    /// <summary>Toutes les pièces de la scène (pour savoir si la pince en tient encore une).</summary>
+    public static readonly List<BodyPart> All = new List<BodyPart>();
+
+    /// <summary>Vrai une fois la pièce tombée dans le panier (elle ne rapporte le bonus qu'une fois).</summary>
+    public bool InBasket { get; private set; }
+
     /// <summary>Vrai tant que la pince tient la pièce.</summary>
     public bool IsCarried { get; private set; }
 
@@ -27,6 +34,22 @@ public class BodyPart : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         UseMeshCollider();
     }
+
+    void OnEnable() { All.Add(this); }
+    void OnDisable() { All.Remove(this); }
+
+    /// <summary>Vrai si la pince tient une pièce en ce moment.</summary>
+    public static bool AnyCarried()
+    {
+        foreach (BodyPart p in All) if (p.IsCarried) return true;
+        return false;
+    }
+
+    /// <summary>Appelé par le panier quand la pièce tombe dedans.</summary>
+    public void MarkInBasket() { InBasket = true; }
+
+    /// <summary>Appelé par TableRig quand la table monte ou descend : la cavité de la pièce bouge avec.</summary>
+    public void ShiftHome(Vector3 delta) { homePosition += delta; }
 
     /// <summary>
     /// Remplace le collider primitif (sphère, boîte...) par un MeshCollider convexe fait avec le mesh de la pièce :
@@ -61,12 +84,20 @@ public class BodyPart : MonoBehaviour
         if (rb != null) { rb.isKinematic = true; rb.useGravity = false; }
     }
 
-    /// <summary>Appelé par la pince quand elle s'ouvre : la pièce tombe.</summary>
-    public void Release()
+    /// <summary>
+    /// Appelé par la pince quand elle s'ouvre : la pièce tombe (gravité), avec la vitesse de la pince
+    /// au moment du relâchement (lancer). Sans vitesse, elle tombe simplement.
+    /// </summary>
+    public void Release(Vector3 velocity = default)
     {
         IsCarried = false;
         Carrier = null;
-        if (rb != null) { rb.isKinematic = false; rb.useGravity = true; }
+        if (rb != null)
+        {
+            rb.isKinematic = false;
+            rb.useGravity = true;
+            rb.linearVelocity = Vector3.ClampMagnitude(velocity, 6f);
+        }
     }
 
     void Update()

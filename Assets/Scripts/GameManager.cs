@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR;
@@ -29,6 +30,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] int timeBonusPerSecond = 5;
     [SerializeField] int errorPenalty = 50;
 
+    [Header("Fin de partie")]
+    [Tooltip("Une fois toutes les pièces retirées, on attend que la dernière soit lâchée puis ce délai (s) : "
+           + "le temps de la lancer dans le panier.")]
+    [SerializeField] float winDelayAfterLastPiece = 2f;
+
     [Header("Rejouer")]
     [SerializeField] float restartDelay = 1.5f;   // délai avant que A / X / Entrée relance la partie
 
@@ -39,6 +45,10 @@ public class GameManager : MonoBehaviour
     public float ElapsedTime { get; private set; }
     public int PiecesRemoved { get; private set; }
     public int LeaderboardRank { get; private set; } = -1;   // 0 = premier, -1 = hors Top 10
+    public int BasketCount { get; private set; }               // objets lancés dans le panier
+
+    /// <summary>Appelé à chaque début de partie (bouton LANCER, ou Rejouer). Sert à passer en réalité mixte.</summary>
+    public static event Action GameStarted;
 
     // Réglages en lecture seule (affichés par ScoreboardUI et RulesPanel)
     public int TotalPieces => totalPieces;
@@ -48,6 +58,8 @@ public class GameManager : MonoBehaviour
     public int ErrorPenalty => errorPenalty;
 
     float endTimer;
+    bool allPiecesOut;     // toutes les pièces sont sorties : la victoire arrive dès que la dernière est lâchée
+    float winTimer;
 
     void Awake()
     {
@@ -68,10 +80,12 @@ public class GameManager : MonoBehaviour
     /// <summary>Remet tout à zéro et lance le chrono.</summary>
     public void StartGame()
     {
-        Score = 0; Errors = 0; PiecesRemoved = 0; ElapsedTime = 0f; endTimer = 0f;
+        Score = 0; Errors = 0; PiecesRemoved = 0; BasketCount = 0; ElapsedTime = 0f; endTimer = 0f;
+        allPiecesOut = false; winTimer = 0f;
         LeaderboardRank = -1;
         TimeLeft = timeLimitSeconds;
         CurrentState = State.Playing;
+        GameStarted?.Invoke();
     }
 
     void Update()
@@ -80,7 +94,14 @@ public class GameManager : MonoBehaviour
         {
             TimeLeft -= Time.deltaTime;
             ElapsedTime += Time.deltaTime;
-            if (TimeLeft <= 0f) { TimeLeft = 0f; Lose(); }
+            if (allPiecesOut)
+            {
+                // victoire quand plus aucune pièce n'est tenue, après un petit délai (lancer dans le panier)
+                if (BodyPart.AnyCarried()) winTimer = 0f;
+                else winTimer += Time.deltaTime;
+                if (winTimer >= winDelayAfterLastPiece || TimeLeft <= 0f) { TimeLeft = Mathf.Max(0f, TimeLeft); Win(); }
+            }
+            else if (TimeLeft <= 0f) { TimeLeft = 0f; Lose(); }
         }
         else if (CurrentState == State.Won || CurrentState == State.Lost)
         {
@@ -96,7 +117,16 @@ public class GameManager : MonoBehaviour
         if (CurrentState != State.Playing) return;
         Score += points;
         PiecesRemoved++;
-        if (PiecesRemoved >= totalPieces) Win();
+        if (PiecesRemoved >= totalPieces) { allPiecesOut = true; winTimer = 0f; }
+    }
+
+    /// <summary>Appelé par le panier quand une pièce tombe dedans. Renvoie vrai si les points sont comptés.</summary>
+    public bool RegisterBasket(int points)
+    {
+        if (CurrentState != State.Playing) return false;
+        Score += points;
+        BasketCount++;
+        return true;
     }
 
     /// <summary>Appelé par CavityEdge quand la pince touche un bord.</summary>

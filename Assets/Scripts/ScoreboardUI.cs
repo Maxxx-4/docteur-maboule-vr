@@ -57,6 +57,7 @@ public class ScoreboardUI : MonoBehaviour
         sb.Append("RESTANT   ").Append(FormatTime(Mathf.Max(0f, gm.TimeLeft))).Append('\n');
         sb.Append("ERREURS   ").Append(gm.Errors).Append(" / ").Append(gm.MaxErrors).Append('\n');
         sb.Append("PIÈCES    ").Append(gm.PiecesRemoved).Append(" / ").Append(gm.TotalPieces).Append('\n');
+        sb.Append("PANIER    ").Append(gm.BasketCount).Append('\n');
         sb.Append("SCORE     ").Append(gm.Score);
         if (statsText != null) statsText.text = sb.ToString();
     }

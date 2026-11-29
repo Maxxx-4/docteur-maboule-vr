@@ -21,7 +21,7 @@ public class AlertFeedback : MonoBehaviour
     [SerializeField] AudioSource audioSource;
     [Range(0f, 1f)] [SerializeField] float volume = 0.8f;
 
-    AudioClip buzzerClip, loseClip, winClip;
+    AudioClip buzzerClip, loseClip, winClip, basketClip;
     Color baseColor;
     float baseIntensity;
     Coroutine flash;
@@ -40,6 +40,7 @@ public class AlertFeedback : MonoBehaviour
         buzzerClip = MakeBuzzer(0.6f, 130f, 130f);
         loseClip = MakeBuzzer(1.4f, 160f, 70f);
         winClip = MakeChime();
+        basketClip = MakeBasket();
     }
 
     void OnDestroy()
@@ -60,6 +61,12 @@ public class AlertFeedback : MonoBehaviour
     {
         audioSource.PlayOneShot(loseClip, volume);
         StartFlash(1.8f, false);
+    }
+
+    /// <summary>Objet lancé dans le panier : petit « ding-ding ».</summary>
+    public void PlayBasket()
+    {
+        audioSource.PlayOneShot(basketClip, volume);
     }
 
     /// <summary>Victoire : petit jingle.</summary>
@@ -119,6 +126,22 @@ public class AlertFeedback : MonoBehaviour
             data[i] = (square * 0.6f + saw * 0.4f) * 0.45f * envelope;
         }
         return ToClip("Buzzer", data, rate);
+    }
+
+    // Panier : deux notes rapides (sol, do aigu).
+    static AudioClip MakeBasket()
+    {
+        const int rate = 44100;
+        float[] notes = { 783.99f, 1046.5f };
+        int noteLen = Mathf.RoundToInt(0.09f * rate);
+        var data = new float[noteLen * notes.Length + rate / 5];
+        for (int j = 0; j < notes.Length; j++)
+            for (int i = 0; i < noteLen + rate / 5 && j * noteLen + i < data.Length; i++)
+            {
+                float t = (float)i / rate;
+                data[j * noteLen + i] += Mathf.Sin(2f * Mathf.PI * notes[j] * t) * 0.3f * Mathf.Min(1f, i / 150f) * Mathf.Exp(-t * 9f);
+            }
+        return ToClip("Basket", data, rate);
     }
 
     // Jingle de victoire : 4 notes montantes (do, mi, sol, do aigu) qui s'éteignent.

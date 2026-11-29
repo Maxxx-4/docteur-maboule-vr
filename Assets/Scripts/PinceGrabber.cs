@@ -39,6 +39,8 @@ public class PinceGrabber : MonoBehaviour
     Vector3 carriedLocalPos;   // dans le repère de tipPoint
     Quaternion carriedLocalRot;
     float pinchedAngle;
+    Vector3 lastTipPos;        // pour estimer la vitesse de la pointe (lancer à la sortie de la pince)
+    Vector3 tipVelocity;
 
     void Awake()
     {
@@ -48,6 +50,7 @@ public class PinceGrabber : MonoBehaviour
         if (branchRight != null) restRight = branchRight.localRotation;
         jawAngle = openAngle;
         ApplyJaws();
+        if (tipPoint != null) lastTipPos = tipPoint.position;
 
         if (grab != null)
         {
@@ -81,6 +84,14 @@ public class PinceGrabber : MonoBehaviour
             carried.transform.SetPositionAndRotation(
                 tipPoint.TransformPoint(carriedLocalPos),
                 tipPoint.rotation * carriedLocalRot);
+        }
+
+        // vitesse lissée de la pointe : l'objet relâché part avec (vrai lancer, la gravité fait le reste)
+        if (tipPoint != null && Time.deltaTime > 0f)
+        {
+            Vector3 v = (tipPoint.position - lastTipPos) / Time.deltaTime;
+            tipVelocity = Vector3.Lerp(tipVelocity, v, 0.35f);
+            lastTipPos = tipPoint.position;
         }
     }
 
@@ -132,7 +143,7 @@ public class PinceGrabber : MonoBehaviour
     void Drop()
     {
         if (carried == null) return;
-        carried.Release();
+        carried.Release(tipVelocity);
         carried = null;
     }
 }
