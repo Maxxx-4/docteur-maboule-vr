@@ -77,6 +77,14 @@ public class GameManager : MonoBehaviour
         if (autoStart) StartGame();
     }
 
+    /// <summary>Règle le temps et les erreurs autorisées (niveaux de difficulté). Si la partie tourne, le chrono repart.</summary>
+    public void SetRules(float seconds, int errors)
+    {
+        timeLimitSeconds = seconds;
+        maxErrors = errors;
+        if (CurrentState == State.Playing && ElapsedTime < 0.5f) TimeLeft = seconds;
+    }
+
     /// <summary>Remet tout à zéro et lance le chrono.</summary>
     public void StartGame()
     {
@@ -141,7 +149,7 @@ public class GameManager : MonoBehaviour
     {
         CurrentState = State.Won;
         Score = Mathf.Max(0, Score + Mathf.RoundToInt(TimeLeft * timeBonusPerSecond) - Errors * errorPenalty);
-        LeaderboardRank = Leaderboard.Add(ElapsedTime, Errors, Score, out _);
+        LeaderboardRank = Leaderboard.Add(ElapsedTime, Errors, Score, out _, DifficultyLevels.CurrentName);
         if (AlertFeedback.Instance != null) AlertFeedback.Instance.PlayWin();
     }
 

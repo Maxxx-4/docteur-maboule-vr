@@ -284,6 +284,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &28673797
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -327,6 +329,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &32077298
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -482,6 +486,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &49942928
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -525,6 +531,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &58510956
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -568,6 +576,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &66985934
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -611,6 +621,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &97259142
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -729,6 +741,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &119020694
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -772,6 +786,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &127460351
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -815,6 +831,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &134167838
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -937,6 +955,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &197970259
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -980,6 +1000,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &198618736
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1023,6 +1045,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &199644610
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1066,6 +1090,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &200399282
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1236,6 +1262,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &215989512
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1279,6 +1307,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &226894205
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1520,6 +1550,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &245555866
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1563,6 +1595,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &266900473
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1606,6 +1640,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &277608929
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1649,6 +1685,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &294433491
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1692,6 +1730,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &304004076
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1735,6 +1775,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &352950917
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1778,6 +1820,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &356242436
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1821,6 +1865,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &363322894
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1864,6 +1910,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &371576229
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1907,6 +1955,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &371797587
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2007,6 +2057,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &431298034
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2129,6 +2181,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &468190606
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2229,6 +2283,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &480083957
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2351,6 +2407,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &516997665
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2394,6 +2452,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &541263330
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2437,6 +2497,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &548255877
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2553,6 +2615,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &589697233
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2596,6 +2660,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &589814387
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2639,6 +2705,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &604045374
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2682,6 +2750,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &606962623
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2725,6 +2795,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &608421591
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2768,6 +2840,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &627441212
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2811,6 +2885,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &643610281
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2911,6 +2987,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &669615145
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2954,6 +3032,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &671706842
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2997,6 +3077,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &683576111
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3040,6 +3122,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &684018534
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3162,6 +3246,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &708245718
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3205,6 +3291,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &745584427
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3248,6 +3336,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &746624422
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3291,6 +3381,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &780335189
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3334,6 +3426,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &784386682
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3377,6 +3471,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &796485570
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3499,6 +3595,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &820632246
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3599,6 +3697,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &868030085
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3764,6 +3864,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &888089983
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3807,6 +3909,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &891657110
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3850,6 +3954,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &948358318
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3893,6 +3999,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &948425635
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3936,6 +4044,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &980878193
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3979,6 +4089,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &986799226
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4176,6 +4288,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1071396721
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4219,6 +4333,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1080439222
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4262,6 +4378,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1117779977
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4362,6 +4480,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1141310629
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4666,6 +4786,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1217571899
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4709,6 +4831,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1232044563
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4902,6 +5026,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1251272682
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5024,6 +5150,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1309886445
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5067,6 +5195,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1319533542
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5110,6 +5240,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1320752586
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5153,6 +5285,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1328374704
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5186,6 +5320,7 @@ GameObject:
   - component: {fileID: 1348269494}
   - component: {fileID: 1348269493}
   - component: {fileID: 1348269495}
+  - component: {fileID: 1348269496}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -5243,6 +5378,38 @@ MonoBehaviour:
   mixedRealityOnLaunch: 1
   placeTableInFront: 1
   hideInMixedReality: []
+--- !u!114 &1348269496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348269492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45e3e8157d8250b42bf47d18c47a7ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyLevels
+  levels:
+  - label: FACILE
+    marginUsed: 0
+    gapMillimetres: 0
+    maxErrors: 3
+    timeLimitSeconds: 240
+  - label: MOYEN
+    marginUsed: 0.5
+    gapMillimetres: 0
+    maxErrors: 3
+    timeLimitSeconds: 180
+  - label: DIFFICILE
+    marginUsed: 1
+    gapMillimetres: 3
+    maxErrors: 2
+    timeLimitSeconds: 150
+  maxScaleFactor: 3
+  bisectionSteps: 14
+  forceLevelInEditor: 0
+  editorLevel: 1
 --- !u!1 &1368780131 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1430555477113379749, guid: 9ed458614df0a19408a0e61ae0b34b2a, type: 3}
@@ -5264,6 +5431,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1368780136
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5307,6 +5476,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1380197519
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5350,6 +5521,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1386068789
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5393,6 +5566,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1388353250
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5436,6 +5611,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1424120374
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5479,6 +5656,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1427918749
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5522,6 +5701,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1437461860
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5565,6 +5746,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1459656799
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5608,6 +5791,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1461574602
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5651,6 +5836,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1495656814
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5694,6 +5881,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1500688919
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5737,6 +5926,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1504436727
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5780,6 +5971,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1521924947
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5823,6 +6016,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1521935197
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5866,6 +6061,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1530373762
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5909,6 +6106,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1552836109
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5952,6 +6151,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1578578695
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5995,6 +6196,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1599590440
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6038,6 +6241,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1612124173
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6138,6 +6343,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1630552688
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6181,6 +6388,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1632926265
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6281,6 +6490,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1652837952
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6381,6 +6592,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1675922120
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6424,6 +6637,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1676405530
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6542,6 +6757,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1707328938
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6585,6 +6802,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1751563826
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6628,6 +6847,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1765855554
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6671,6 +6892,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1792409632
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6714,6 +6937,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1813332159
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6757,6 +6982,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1820693517
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6800,6 +7027,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1828680834
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6843,6 +7072,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1829528997
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6886,6 +7117,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1846638261
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6929,6 +7162,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1855451652
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6972,6 +7207,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1860251008
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7094,6 +7331,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1861716446
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7216,6 +7455,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1916530742
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7259,6 +7500,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &1966642489
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7359,6 +7602,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2023144403
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7448,6 +7693,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2037880311
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7624,6 +7871,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2049549248
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7667,6 +7916,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2053479954
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7710,6 +7961,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2061590976
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7753,6 +8006,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2096907871
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7796,6 +8051,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2106212368
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7839,6 +8096,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2130778925
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7882,6 +8141,8 @@ MonoBehaviour:
   noseRenderer: {fileID: 0}
   alertColor: {r: 1, g: 0, b: 0, a: 1}
   cooldownSeconds: 0.8
+  rubSpeed: 0.03
+  graceAfterGrab: 0.35
 --- !u!64 &2145143715
 MeshCollider:
   m_ObjectHideFlags: 0

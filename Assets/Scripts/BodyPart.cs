@@ -80,6 +80,7 @@ public class BodyPart : MonoBehaviour
     public void PickUp(OperationTool carrier = null)
     {
         IsCarried = true;
+        CarriedSince = Time.time;
         Carrier = carrier;
         if (rb != null) { rb.isKinematic = true; rb.useGravity = false; }
     }
@@ -98,6 +99,21 @@ public class BodyPart : MonoBehaviour
             rb.useGravity = true;
             rb.linearVelocity = Vector3.ClampMagnitude(velocity, 6f);
         }
+    }
+
+    /// <summary>Instant où la pince a saisi la pièce.</summary>
+    public float CarriedSince { get; private set; }
+
+    /// <summary>Vitesse (m/s) de la pièce tenue, lissée. Sert à ne compter un frottement que si elle bouge.</summary>
+    public float CarriedSpeed { get; private set; }
+
+    Vector3 lastPos;
+
+    void FixedUpdate()
+    {
+        float inst = IsCarried ? (transform.position - lastPos).magnitude / Mathf.Max(Time.fixedDeltaTime, 0.0001f) : 0f;
+        CarriedSpeed = Mathf.Lerp(CarriedSpeed, inst, 0.3f);
+        lastPos = transform.position;
     }
 
     void Update()
