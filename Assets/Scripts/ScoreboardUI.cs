@@ -53,6 +53,7 @@ public class ScoreboardUI : MonoBehaviour
         nextRefresh = Time.unscaledTime + 0.1f;
 
         sb.Length = 0;
+        sb.Append("NIVEAU    ").Append(DifficultyLevels.CurrentName).Append('\n');
         sb.Append("TEMPS     ").Append(FormatTime(gm.ElapsedTime)).Append('\n');
         sb.Append("RESTANT   ").Append(FormatTime(Mathf.Max(0f, gm.TimeLeft))).Append('\n');
         sb.Append("ERREURS   ").Append(gm.Errors).Append(" / ").Append(gm.MaxErrors).Append('\n');
@@ -102,7 +103,8 @@ public class ScoreboardUI : MonoBehaviour
         for (int i = 0; i < list.Count && i < leaderboardLines; i++)
         {
             LeaderboardEntry e = list[i];
-            string line = (i + 1) + ".  " + e.name + "   " + FormatTime(e.time) + "   " + e.score + " pts";
+            string line = (i + 1) + ".  " + e.name + "   " + FormatTime(e.time) + "   " + e.score + " pts" +
+                          (string.IsNullOrEmpty(e.level) ? "" : "  " + e.level.Substring(0, 1) + e.level.Substring(1).ToLowerInvariant());
             if (i == myRank) sb.Append("<color=#FFD700>").Append(line).Append("</color>");
             else sb.Append(line);
             if (i < list.Count - 1 && i < leaderboardLines - 1) sb.Append('\n');

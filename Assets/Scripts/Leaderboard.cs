@@ -11,6 +11,7 @@ public class LeaderboardEntry
     public int errors;
     public int score;
     public string date;
+    public string level;   // FACILE / MOYEN / DIFFICILE (vide pour les anciennes parties)
 }
 
 [Serializable]
@@ -38,7 +39,7 @@ public static class Leaderboard
     }
 
     /// <summary>Ajoute une partie gagnée. Retourne le rang (0 = premier) ou -1 si hors du Top 10.</summary>
-    public static int Add(float time, int errors, int score, out string playerName)
+    public static int Add(float time, int errors, int score, out string playerName, string level = "")
     {
         int n = PlayerPrefs.GetInt(CounterKey, 0) + 1;
         PlayerPrefs.SetInt(CounterKey, n);
@@ -47,7 +48,7 @@ public static class Leaderboard
         var entry = new LeaderboardEntry
         {
             name = playerName, time = time, errors = errors, score = score,
-            date = DateTime.Now.ToString("dd/MM HH:mm")
+            date = DateTime.Now.ToString("dd/MM HH:mm"), level = level
         };
 
         var list = Load();
