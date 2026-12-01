@@ -34,4 +34,4 @@ Saisie d'objets et interactions avec les manettes, retour haptique, suivi de la 
 
 ## Équipe
 
-Maxence Périnel, Jeanne, Octave
+Maxence Périnel, Jeanne Nicolas, Octave
