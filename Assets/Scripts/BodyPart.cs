@@ -48,6 +48,9 @@ public class BodyPart : MonoBehaviour
     /// <summary>Appelé par le panier quand la pièce tombe dedans.</summary>
     public void MarkInBasket() { InBasket = true; }
 
+    /// <summary>Appelé par TableRig quand la scène est réduite : la distance « pièce retirée » suit la taille.</summary>
+    public void ScaleDistances(float factor) { extractDistance *= factor; }
+
     /// <summary>Appelé par TableRig quand la table monte ou descend : la cavité de la pièce bouge avec.</summary>
     public void ShiftHome(Vector3 delta) { homePosition += delta; }
 

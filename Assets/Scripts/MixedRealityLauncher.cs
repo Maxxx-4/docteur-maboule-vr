@@ -9,7 +9,8 @@ using UnityEngine.XR.ARSubsystems;
 /// <summary>
 /// Quand on appuie sur LANCER (ou Rejouer), la partie passe en RÉALITÉ MIXTE sur le Quest :
 /// - le passthrough s'allume (on voit sa vraie pièce), le décor virtuel (le sol) est caché ;
-/// - la table est replacée juste devant le joueur, là où il se tient.
+/// - la table est placée juste devant le joueur dès l'ouverture du jeu (une seule fois) ;
+///   ensuite (LANCER, Rejouer, nouvelle partie) elle reste au même endroit dans la pièce.
 /// Sans casque (simulateur XR dans l'éditeur), rien ne change : le jeu reste en VR.
 /// À placer une fois dans la scène (sur le GameManager par exemple).
 /// </summary>
@@ -25,6 +26,11 @@ public class MixedRealityLauncher : MonoBehaviour
     [Tooltip("Affiche l'état du passthrough en texte devant la caméra (pour diagnostiquer sur le casque).")]
     [SerializeField] bool showDebugText = false;
 
+    // placement du joueur gardé pendant toute la session (survit au rechargement de la scène par Rejouer)
+    static bool placedOnce;
+    static Vector3 savedRigPosition;
+    static Quaternion savedRigRotation;
+
     XROrigin origin;
     TextMesh debugText;
     readonly List<string> debugLines = new List<string>();
@@ -38,12 +44,53 @@ public class MixedRealityLauncher : MonoBehaviour
         if (origin != null) standSpot = origin.transform.position;
         TableRig table = FindFirstObjectByType<TableRig>();
         tableCenter = table != null ? table.transform.position : Vector3.zero;
+        // la scène a été réduite (TableRig) : le joueur se tient plus près de la table, dans la même proportion
+        if (TableRig.SceneScale < 0.999f)
+        {
+            Vector3 p = TableRig.ScalePivot;
+            Vector3 d = (standSpot - p) * TableRig.SceneScale;
+            standSpot = new Vector3(p.x + d.x, standSpot.y, p.z + d.z);
+        }
 
         if (hideInMixedReality.Count == 0)
         {
             GameObject floor = GameObject.Find("Sol");
             if (floor != null && floor.TryGetComponent(out Renderer r)) hideInMixedReality.Add(r);
         }
+    }
+
+    void Start()
+    {
+        if (!placeTableInFront || origin == null) return;
+        // après un Rejouer : on remet tout de suite le joueur au même endroit (la table ne bouge pas)
+        if (placedOnce) MoveRig(savedRigPosition, savedRigRotation);
+        // premier lancement de l'appli : la table est placée devant le joueur dès l'ouverture (pas besoin des joysticks)
+        else if (IsHeadsetRunning()) StartCoroutine(EnsurePlaced());
+    }
+
+    bool placing;
+
+    /// <summary>Place la table devant le joueur la première fois, puis remet toujours la même place ensuite.</summary>
+    IEnumerator EnsurePlaced()
+    {
+        if (origin == null) yield break;
+        while (placing) yield return null;
+        placing = true;
+        // attend que le casque donne une vraie position de tête (au plus ~1,5 s)
+        Transform head = origin.Camera != null ? origin.Camera.transform : null;
+        for (int i = 0; i < 90 && head != null && head.localPosition.sqrMagnitude < 0.0001f; i++)
+            yield return null;
+        yield return null;
+
+        if (!placedOnce)
+        {
+            PlaceTableInFront();
+            savedRigPosition = origin.transform.position;
+            savedRigRotation = origin.transform.rotation;
+            placedOnce = true;
+        }
+        else MoveRig(savedRigPosition, savedRigRotation);   // même place que la première fois
+        placing = false;
     }
 
     void OnDestroy()
@@ -70,10 +117,7 @@ public class MixedRealityLauncher : MonoBehaviour
     IEnumerator Launch()
     {
         Debug.Log("[MR] Partie lancée, casque XR détecté");
-        // laisse au casque le temps de donner la position de la tête (utile juste après un Rejouer)
-        yield return null;
-        yield return null;
-        if (placeTableInFront) PlaceTableInFront();
+        if (placeTableInFront) yield return EnsurePlaced();
         if (mixedRealityOnLaunch) yield return EnablePassthrough();
     }
 
@@ -87,6 +131,10 @@ public class MixedRealityLauncher : MonoBehaviour
         Transform rig = origin.transform;
         Transform head = origin.Camera.transform;
 
+        CharacterController cc = rig.GetComponent<CharacterController>();
+        bool ccWasOn = cc != null && cc.enabled;
+        if (cc != null) cc.enabled = false;   // sinon il peut annuler le déplacement
+
         // 1) tourner autour de la tête pour qu'elle regarde la table
         Vector3 wanted = tableCenter - standSpot; wanted.y = 0f;
         Vector3 looking = head.forward; looking.y = 0f;
@@ -96,6 +144,21 @@ public class MixedRealityLauncher : MonoBehaviour
         // 2) glisser (à l'horizontale) pour que la tête soit à la place prévue
         Vector3 shift = standSpot - head.position; shift.y = 0f;
         rig.position += shift;
+
+        Physics.SyncTransforms();
+        if (cc != null) cc.enabled = ccWasOn;
+    }
+
+    /// <summary>Remet l'XR Origin à une position mémorisée (sans que le Character Controller ne l'annule).</summary>
+    void MoveRig(Vector3 position, Quaternion rotation)
+    {
+        Transform rig = origin.transform;
+        CharacterController cc = rig.GetComponent<CharacterController>();
+        bool ccWasOn = cc != null && cc.enabled;
+        if (cc != null) cc.enabled = false;
+        rig.SetPositionAndRotation(position, rotation);
+        Physics.SyncTransforms();
+        if (cc != null) cc.enabled = ccWasOn;
     }
 
     IEnumerator EnablePassthrough()

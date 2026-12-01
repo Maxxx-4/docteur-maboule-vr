@@ -4633,6 +4633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e34c82ed0412614a95b5b93fec2ce7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TableRig
+  sceneScale: 0.8
   tableHeight: 0.9
   stepInGame: 0.05
   movesWithTable: []
@@ -5382,6 +5383,7 @@ MonoBehaviour:
   mixedRealityOnLaunch: 1
   placeTableInFront: 1
   hideInMixedReality: []
+  showDebugText: 0
 --- !u!114 &1348269496
 MonoBehaviour:
   m_ObjectHideFlags: 0

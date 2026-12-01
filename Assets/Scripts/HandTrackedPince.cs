@@ -16,6 +16,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 /// - Sans hand tracking (simulateur XR, éditeur), il ne fait rien : le jeu marche comme avant.
 /// - Les boutons des panneaux (LANCER, TABLE +/-, REJOUER) s'appuient du bout de l'index (une petite bille
 ///   marque le bout de chaque index). En fin de partie, un bouton REJOUER apparaît devant le joueur.
+/// - On peut aussi viser un bouton DE LOIN : un rayon sort de chaque main (de l'épaule vers la main, comme sur
+///   le menu du Quest). On vise le bouton, puis on pince pouce + index pour cliquer.
 /// </summary>
 [DefaultExecutionOrder(-50)]
 public class HandTrackedPince : MonoBehaviour
@@ -56,6 +58,12 @@ public class HandTrackedPince : MonoBehaviour
     [Tooltip("Distance (m) entre le bout de l'index et un bouton pour l'appuyer.")]
     [SerializeField] float pokeDistance = 0.015f;
 
+    [Header("Rayon pour viser les boutons de loin")]
+    [Tooltip("Portée du rayon (m).")]
+    [SerializeField] float rayMaxDistance = 4f;
+    [Tooltip("Pendant la partie, le rayon ne s'affiche que s'il vise un bouton (pour ne pas gêner l'opération).")]
+    [SerializeField] bool hideRayWhilePlaying = true;
+
     static readonly List<XRHandSubsystem> subsystems = new List<XRHandSubsystem>();
 
     XRHandSubsystem subsystem;
@@ -77,6 +85,9 @@ public class HandTrackedPince : MonoBehaviour
     readonly Button[] touching = new Button[2];   // bouton sous chaque index (0 = gauche, 1 = droite)
     float pokeCooldownUntil;
     Transform[] tipMarkers = new Transform[2];
+    readonly Transform[] rayLines = new Transform[2];   // rayon de chaque main (0 = gauche, 1 = droite)
+    readonly Transform[] rayDots = new Transform[2];    // point visé
+    readonly bool[] rayPinch = new bool[2];             // pincement de chaque main pour cliquer
     GameObject replayPanel;   // axe de fermeture (pouce -> index) dans le repère de la main, mémorisé quand les doigts sont écartés
 
     /// <summary>Crée le composant automatiquement : pas besoin de modifier la scène.</summary>
@@ -115,9 +126,10 @@ public class HandTrackedPince : MonoBehaviour
         {
             ExitHandMode();
         }
-        if (!handMode) { ShowTipMarkers(false); return; }
+        if (!handMode) { ShowTipMarkers(false); HideRay(0); HideRay(1); return; }
 
         UpdateFingerButtons();
+        UpdateHandRays();
         UpdateReplayPanel();
 
         if (tracked)
@@ -153,6 +165,7 @@ public class HandTrackedPince : MonoBehaviour
         handMode = false;
         SetPinch(false);
         ShowTipMarkers(false);
+        HideRay(0); HideRay(1);
         if (replayPanel != null) Destroy(replayPanel);
         if (pince == null) return;
         if (grab != null) grab.enabled = true;
@@ -222,7 +235,7 @@ public class HandTrackedPince : MonoBehaviour
 
         Quaternion targetRot = Quaternion.LookRotation(forward, up) * Quaternion.Euler(pitchDegrees, 0f, 0f);
         Vector3 holdWorld = palm + frame * holdPointInPalm;
-        Vector3 targetPos = holdWorld - targetRot * pinceGripPoint;
+        Vector3 targetPos = holdWorld - targetRot * (pinceGripPoint * TableRig.SceneScale);   // pince réduite avec la scène
 
         Transform t = pince.transform;
         if (!hasPose)
@@ -330,6 +343,121 @@ public class HandTrackedPince : MonoBehaviour
     void ShowTipMarkers(bool show)
     {
         foreach (Transform m in tipMarkers) if (m != null) m.gameObject.SetActive(show);
+    }
+
+    // ---------- rayon pour viser les boutons de loin ----------
+
+    void UpdateHandRays()
+    {
+        if (subsystem == null) return;
+        Camera cam = Camera.main;
+        if (cam == null) return;
+        GameManager gm = GameManager.Instance;
+        bool playing = gm != null && gm.CurrentState == GameManager.State.Playing;
+
+        Vector3 right = cam.transform.right; right.y = 0f;
+        if (right.sqrMagnitude < 0.001f) right = Vector3.right;
+        right.Normalize();
+
+        for (int h = 0; h < 2; h++)
+        {
+            XRHand hand = h == 0 ? subsystem.leftHand : subsystem.rightHand;
+            if (!hand.isTracked ||
+                !TryJoint(hand, XRHandJointID.IndexProximal, out Vector3 indexBase) ||
+                !TryJoint(hand, XRHandJointID.ThumbProximal, out Vector3 thumbBase) ||
+                !TryJoint(hand, XRHandJointID.ThumbTip, out Vector3 thumbTip) ||
+                !TryJoint(hand, XRHandJointID.IndexTip, out Vector3 indexTip))
+            {
+                HideRay(h);
+                rayPinch[h] = false;
+                continue;
+            }
+
+            // le rayon part entre le pouce et l'index, dans la direction épaule -> main
+            Vector3 start = (indexBase + thumbBase) * 0.5f;
+            Vector3 shoulder = cam.transform.position + Vector3.down * 0.15f + right * (h == 0 ? -0.18f : 0.18f);
+            Vector3 dir = start - shoulder;
+            if (dir.sqrMagnitude < 0.0001f) { HideRay(h); continue; }
+            dir.Normalize();
+
+            Button hit = ButtonOnRay(start, dir, out Vector3 hitPoint);
+            if (hit != null) DrawRay(h, start, hitPoint, true);
+            else if (!playing || !hideRayWhilePlaying) DrawRay(h, start, start + dir * 0.6f, false);
+            else HideRay(h);
+
+            // clic = on pince pouce + index pendant que le rayon vise un bouton
+            float d = Vector3.Distance(thumbTip, indexTip);
+            bool was = rayPinch[h];
+            if (!was && d < pinchCloseDistance) rayPinch[h] = true;
+            else if (was && d > pinchOpenDistance) rayPinch[h] = false;
+            if (!was && rayPinch[h] && hit != null && Time.unscaledTime > pokeCooldownUntil)
+            {
+                pokeCooldownUntil = Time.unscaledTime + 0.6f;
+                hit.onClick.Invoke();
+            }
+        }
+    }
+
+    Button ButtonOnRay(Vector3 start, Vector3 dir, out Vector3 hitPoint)
+    {
+        hitPoint = default;
+        Button best = null;
+        float bestT = rayMaxDistance;
+        foreach (Button b in buttons)
+        {
+            if (b == null || !b.isActiveAndEnabled || !b.interactable) continue;
+            var rt = b.transform as RectTransform;
+            if (rt == null) continue;
+            Canvas canvas = b.GetComponentInParent<Canvas>();
+            if (canvas == null || canvas.renderMode != RenderMode.WorldSpace) continue;
+
+            Vector3 n = rt.forward;
+            float denom = Vector3.Dot(dir, n);
+            if (Mathf.Abs(denom) < 0.0001f) continue;
+            float t = Vector3.Dot(rt.position - start, n) / denom;
+            if (t < 0f || t > bestT) continue;
+            Vector3 p = start + dir * t;
+            Vector3 local = rt.InverseTransformPoint(p);
+            if (!rt.rect.Contains(new Vector2(local.x, local.y))) continue;
+            best = b; bestT = t; hitPoint = p;
+        }
+        return best;
+    }
+
+    void DrawRay(int h, Vector3 from, Vector3 to, bool onButton)
+    {
+        if (rayLines[h] == null)
+        {
+            rayLines[h] = MakeRayPart(PrimitiveType.Cylinder, h == 0 ? "Rayon main gauche" : "Rayon main droite");
+            rayDots[h] = MakeRayPart(PrimitiveType.Sphere, "Point visé");
+            rayDots[h].localScale = Vector3.one * 0.015f;
+        }
+        Vector3 v = to - from;
+        float len = v.magnitude;
+        rayLines[h].gameObject.SetActive(true);
+        rayLines[h].position = from + v * 0.5f;
+        rayLines[h].rotation = Quaternion.FromToRotation(Vector3.up, v);
+        rayLines[h].localScale = new Vector3(0.003f, len * 0.5f, 0.003f);   // un cylindre fait 2 m de haut
+        Color c = onButton ? new Color(1f, 0.8f, 0.15f) : new Color(0.4f, 0.85f, 1f);
+        rayLines[h].GetComponent<Renderer>().material.color = c;
+        rayDots[h].gameObject.SetActive(onButton);
+        rayDots[h].position = to;
+        rayDots[h].GetComponent<Renderer>().material.color = c;
+    }
+
+    Transform MakeRayPart(PrimitiveType type, string name)
+    {
+        GameObject g = GameObject.CreatePrimitive(type);
+        g.name = name;
+        Destroy(g.GetComponent<Collider>());   // ne touche rien (ni les bords, ni les pièces)
+        DontDestroyOnLoad(g);
+        return g.transform;
+    }
+
+    void HideRay(int h)
+    {
+        if (rayLines[h] != null) rayLines[h].gameObject.SetActive(false);
+        if (rayDots[h] != null) rayDots[h].gameObject.SetActive(false);
     }
 
     // En fin de partie, le bouton REJOUER du tableau est trop loin pour le doigt : on en met une copie devant le joueur.
