@@ -61,6 +61,9 @@ public class BodyPart : MonoBehaviour
         if (mf == null) mf = GetComponentInChildren<MeshFilter>();
         if (mf == null || mf.sharedMesh == null) return;
 
+        // Mesh illisible dans un build (Read/Write désactivé à l'import) : on garde le collider simple, sinon la pièce n'aurait aucun collider
+        if (!mf.sharedMesh.isReadable) return;
+
         GameObject go = mf.gameObject;
         foreach (Collider c in go.GetComponents<Collider>())
             if (!(c is MeshCollider)) c.enabled = false;
