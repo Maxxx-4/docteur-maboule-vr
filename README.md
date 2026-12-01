@@ -62,4 +62,4 @@ Structure : une scène (`Assets/Scenes/Operation.unity`), les scripts dans `Asse
 
 ## Équipe
 
-Maxence Périnel, Jeanne Nicolas, Octave
+Maxence Périnel, Jeanne Nicolas, Octave Goudon
