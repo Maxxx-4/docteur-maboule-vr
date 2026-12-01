@@ -28,7 +28,7 @@ public class PinceGrabber : MonoBehaviour
 
     [Header("Saisie")]
     [Tooltip("Distance max (m) entre la pointe de la pince et le MESH de l'objet pour le pincer (quasi contact).")]
-    [SerializeField] float grabDistance = 0.012f;
+    [SerializeField] float grabDistance = 0.022f;
 
     XRGrabInteractable grab;
     OperationTool tool;
